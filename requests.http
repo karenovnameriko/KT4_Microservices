@@ -1,0 +1,91 @@
+// Список товаров
+GET http://localhost:5000/api/products
+
+###
+// поиск товара
+GET http://localhost:5000/api/products/search?query=Laptop
+
+###
+// Регистрация пользователя
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "name": "Meriko",
+  "email": "meriko@example.com",
+  "password": "Test123!"
+}
+
+
+###
+// Авторизация пользователя
+POST http://localhost:5000/api/users/login
+Content-Type: application/json
+
+{
+  "email": "meriko@example.com",
+  "password": "Test123!"
+}
+
+
+###
+//Получение пользователя по ID
+GET http://localhost:5000/api/users/1
+
+###
+//добавление ноутбука в корзину
+POST http://localhost:5000/api/orders/cart/1/items
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+
+###
+// Добавление мыши в корзину
+POST http://localhost:5000/api/orders/cart/1/items
+Content-Type: application/json
+
+{
+  "productId": 2,
+  "quantity": 1
+}
+
+###
+// Получение корзины
+GET http://localhost:5000/api/orders/cart/1
+
+
+###
+// Удаление мыши из корзины
+DELETE http://localhost:5000/api/orders/cart/1/items/2
+
+
+
+###
+// проверка корзины после удаления
+GET http://localhost:5000/api/orders/cart/1
+
+
+###
+// Создание заказа
+POST http://localhost:5000/api/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 2
+    }
+  ]
+}
+
+
+###
+// получение заказа по ID
+GET http://localhost:5000/api/orders/1
+
