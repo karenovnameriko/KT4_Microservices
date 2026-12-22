@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using UsersService.Models;
@@ -6,6 +7,7 @@ namespace UsersService.Controllers;
 
 public record RegisterRequest(string Name, string Email, string Password);
 public record LoginRequest(string Email, string Password);
+public record UpdateProfileRequest(string Name, string Email);
 
 [ApiController]
 [Route("api/users")]
@@ -58,5 +60,24 @@ public class UsersController : ControllerBase
             return Unauthorized();
 
         return Ok(new { user.Id, user.Name, user.Email, message = "Вход выполнен" });
+    }
+
+    [HttpPut("{id:int}")]
+    public IActionResult UpdateProfile(int id, UpdateProfileRequest request)
+    {
+        var user = Users.FirstOrDefault(u => u.Id == id);
+        if (user is null) return NotFound();
+
+        if (string.IsNullOrWhiteSpace(request.Name) ||
+            string.IsNullOrWhiteSpace(request.Email))
+            return BadRequest(new { message = "Имя и email обязательны" });
+
+        if (Users.Any(u => u.Id != id && u.Email == request.Email))
+            return Conflict(new { message = "Этот email уже используется" });
+
+        user.Name = request.Name;
+        user.Email = request.Email;
+
+        return Ok(new { user.Id, user.Name, user.Email });
     }
 }

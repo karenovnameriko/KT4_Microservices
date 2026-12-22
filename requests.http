@@ -1,76 +1,78 @@
-// Список товаров
-GET http://localhost:5000/api/products
-
-###
-// поиск товара
-GET http://localhost:5000/api/products/search?query=Laptop
-
 ###
 // Регистрация пользователя
 POST http://localhost:5000/api/users/register
 Content-Type: application/json
 
 {
-  "name": "Meriko",
-  "email": "meriko@example.com",
-  "password": "Test123!"
+  "name": "Иван Иванов",
+  "email": "ivan@example.com",
+  "password": "123456"
 }
 
-
 ###
-// Авторизация пользователя
-POST http://localhost:5000/api/users/login
+// Обновление профиля пользователя
+PUT http://localhost:5002/api/users/1
 Content-Type: application/json
 
 {
-  "email": "meriko@example.com",
-  "password": "Test123!"
+  "name": "Иван Петров",
+  "email": "ivan.petrov@example.com"
 }
 
-
 ###
-//Получение пользователя по ID
+// Получение обновлённого профиля
 GET http://localhost:5000/api/users/1
 
-###
-//добавление ноутбука в корзину
-POST http://localhost:5000/api/orders/cart/1/items
+### 
+// Обновление профиля через API Gateway
+PUT http://localhost:5000/api/users/1
 Content-Type: application/json
 
 {
-  "productId": 1,
-  "quantity": 2
+  "name": "Иван Петров",
+  "email": "ivan.petrov@example.com"
 }
 
 
-###
-// Добавление мыши в корзину
-POST http://localhost:5000/api/orders/cart/1/items
+### 5. Получение товаров через Gateway
+GET http://localhost:5000/api/products
+
+
+### 6. Получение заказов через Gateway
+GET http://localhost:5000/api/orders
+
+
+### 7. Получение корзины пользователя через Gateway
+GET http://localhost:5000/api/orders/cart/1
+
+
+### 8. Получение конкретного пользователя через Gateway
+GET http://localhost:5000/api/users/1
+
+
+
+
+### 9. Создание товара
+POST http://localhost:5000/api/products
 Content-Type: application/json
 
 {
-  "productId": 2,
-  "quantity": 1
+  "name": "Monitor",
+  "description": "Монитор 27 дюймов",
+  "price": 25000,
+  "stock": 15
 }
 
-###
-// Получение корзины
-GET http://localhost:5000/api/orders/cart/1
+
+### 10. Поиск товаров
+GET http://localhost:5000/api/products/search?query=Monitor
 
 
-###
-// Удаление мыши из корзины
-DELETE http://localhost:5000/api/orders/cart/1/items/2
+### 11. Получение товара по ID
+GET http://localhost:5000/api/products/1
 
 
-
-###
-// проверка корзины после удаления
-GET http://localhost:5000/api/orders/cart/1
-
-
-###
-// Создание заказа
+### 12. Создание заказа
 POST http://localhost:5000/api/orders
 Content-Type: application/json
 
@@ -85,7 +87,9 @@ Content-Type: application/json
 }
 
 
-###
-// получение заказа по ID
-GET http://localhost:5000/api/orders/1
+### 13. Получение корзины пользователя
+GET http://localhost:5000/api/orders/cart/1
 
+
+### 14. Получение заказа по ID
+GET http://localhost:5000/api/orders/1
